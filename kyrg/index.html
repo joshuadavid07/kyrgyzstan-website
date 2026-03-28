@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyrgyzstan — Land of Mountains</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Jost', sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .hero-bg {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Ala-Kul_Lake_Kyrgyzstan.jpg/1280px-Ala-Kul_Lake_Kyrgyzstan.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-overlay {
+      background: linear-gradient(to bottom, rgba(10,12,18,0.55) 0%, rgba(10,12,18,0.85) 100%);
+    }
+    .nav-link {
+      position: relative;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #f59e0b;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .card-hover {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #f59e0b;
+      margin: 1.2rem 0;
+    }
+
+    .stat-card {
+      border-left: 1px solid rgba(245,158,11,0.4);
+      padding-left: 1.25rem;
+    }
+  </style>
+</head>
+<body class="bg-[#0d0f14] text-gray-200">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0d0f14]/90 backdrop-blur-sm border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-lg font-light tracking-widest text-amber-400 italic">Kyrgyzstan</a>
+      <div class="hidden sm:flex items-center gap-10">
+        <a href="index.html"        class="nav-link text-[0.68rem] tracking-[0.22em] uppercase text-gray-300 hover:text-amber-400">Home</a>
+        <a href="culture.html"      class="nav-link text-[0.68rem] tracking-[0.22em] uppercase text-gray-300 hover:text-amber-400">History & Culture</a>
+        <a href="delicacies.html"   class="nav-link text-[0.68rem] tracking-[0.22em] uppercase text-gray-300 hover:text-amber-400">Delicacies</a>
+        <a href="attractions.html"  class="nav-link text-[0.68rem] tracking-[0.22em] uppercase text-gray-300 hover:text-amber-400">Attractions</a>
+      </div>
+      <!-- Hamburger -->
+      <button id="hamburger" class="sm:hidden flex flex-col gap-[5px] cursor-pointer p-1 bg-transparent border-none">
+        <span class="block w-[22px] h-px bg-gray-300 transition-all duration-300"></span>
+        <span class="block w-[22px] h-px bg-gray-300 transition-all duration-300"></span>
+        <span class="block w-[22px] h-px bg-gray-300 transition-all duration-300"></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden sm:hidden bg-[#0d0f14] border-b border-white/5 px-6 py-4">
+      <a href="index.html"       class="block text-[0.68rem] tracking-[0.2em] uppercase text-gray-300 py-3 border-b border-white/5">Home</a>
+      <a href="culture.html"     class="block text-[0.68rem] tracking-[0.2em] uppercase text-gray-300 py-3 border-b border-white/5">History & Culture</a>
+      <a href="delicacies.html"  class="block text-[0.68rem] tracking-[0.2em] uppercase text-gray-300 py-3 border-b border-white/5">Delicacies</a>
+      <a href="attractions.html" class="block text-[0.68rem] tracking-[0.2em] uppercase text-gray-300 py-3">Attractions</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 max-w-3xl mx-auto reveal">
+      <p class="text-[0.62rem] tracking-[0.35em] uppercase text-amber-400 mb-6">Central Asia · Est. 1991</p>
+      <h1 class="serif text-[clamp(3rem,8vw,6rem)] font-light leading-none tracking-wide text-white mb-4">
+        Kyrgyz&shy;stan
+      </h1>
+      <p class="serif italic text-[clamp(1rem,2vw,1.4rem)] text-gray-300 font-light mb-10 leading-relaxed">
+        Where nomadic traditions meet<br>eternal mountain skies.
+      </p>
+      <a href="culture.html" class="inline-block border border-amber-400/60 text-amber-300 text-[0.68rem] tracking-[0.25em] uppercase px-8 py-3 hover:bg-amber-400/10 transition-colors duration-300">
+        Discover More
+      </a>
+    </div>
+    <!-- Scroll hint -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50">
+      <span class="text-[0.55rem] tracking-[0.3em] uppercase text-gray-400">Scroll</span>
+      <div class="w-px h-8 bg-gray-400"></div>
+    </div>
+  </section>
+
+  <!-- INTRO BLURB -->
+  <section class="py-24 reveal">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <div class="divider mx-auto"></div>
+      <p class="serif italic text-[clamp(1.1rem,2vw,1.45rem)] text-gray-300 font-light leading-relaxed">
+        "Part of the Soviet Union until 1991, Kyrgyzstan boasts incredible natural beauty — unspoilt mountainscapes, vast glaciers, and pristine lakes. Its history dates back over a thousand years, increasingly influenced by China, Iran, and the Middle East as it became a crucial part of the Silk Road."
+      </p>
+      <div class="divider mx-auto mt-6"></div>
+    </div>
+  </section>
+
+  <!-- QUICK FACTS GRID -->
+  <section class="py-16 border-t border-white/5 reveal">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-[0.6rem] tracking-[0.3em] uppercase text-amber-400 text-center mb-12">Quick Facts</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <div class="stat-card">
+          <p class="serif text-3xl font-light text-white">5.6M</p>
+          <p class="text-[0.68rem] tracking-[0.15em] uppercase text-gray-500 mt-1">Population</p>
+        </div>
+        <div class="stat-card">
+          <p class="serif text-3xl font-light text-white">200K</p>
+          <p class="text-[0.68rem] tracking-[0.15em] uppercase text-gray-500 mt-1">km² Area</p>
+        </div>
+        <div class="stat-card">
+          <p class="serif text-3xl font-light text-white">7,439m</p>
+          <p class="text-[0.68rem] tracking-[0.15em] uppercase text-gray-500 mt-1">Highest Peak</p>
+        </div>
+        <div class="stat-card">
+          <p class="serif text-3xl font-light text-white">1,923m</p>
+          <p class="text-[0.68rem] tracking-[0.15em] uppercase text-gray-500 mt-1">Avg. Elevation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE CARDS -->
+  <section class="py-24 border-t border-white/5 reveal">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-[0.6rem] tracking-[0.3em] uppercase text-amber-400 text-center mb-3">Explore</p>
+      <h2 class="serif text-[clamp(1.8rem,3vw,2.5rem)] font-light text-center text-gray-100 mb-16 italic">What awaits you</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <a href="culture.html" class="card-hover block bg-[#161920] border border-white/5 p-8 group">
+          <p class="text-[0.6rem] tracking-[0.28em] uppercase text-amber-400 mb-4">01</p>
+          <h3 class="serif text-[1.5rem] font-light text-gray-100 italic mb-3 group-hover:text-amber-300 transition-colors">History & Culture</h3>
+          <p class="text-[0.8rem] text-gray-500 leading-relaxed">Millennia of nomadic heritage, Silk Road crossroads, and living traditions that breathe today.</p>
+          <p class="text-[0.65rem] tracking-[0.2em] uppercase text-amber-400/60 mt-6 group-hover:text-amber-400 transition-colors">Learn more →</p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="delicacies.html" class="card-hover block bg-[#161920] border border-white/5 p-8 group">
+          <p class="text-[0.6rem] tracking-[0.28em] uppercase text-amber-400 mb-4">02</p>
+          <h3 class="serif text-[1.5rem] font-light text-gray-100 italic mb-3 group-hover:text-amber-300 transition-colors">Delicacies</h3>
+          <p class="text-[0.8rem] text-gray-500 leading-relaxed">From hearty beshbarmak to fermented kumiss — a cuisine shaped by mountains and centuries of migration.</p>
+          <p class="text-[0.65rem] tracking-[0.2em] uppercase text-amber-400/60 mt-6 group-hover:text-amber-400 transition-colors">Learn more →</p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="attractions.html" class="card-hover block bg-[#161920] border border-white/5 p-8 group">
+          <p class="text-[0.6rem] tracking-[0.28em] uppercase text-amber-400 mb-4">03</p>
+          <h3 class="serif text-[1.5rem] font-light text-gray-100 italic mb-3 group-hover:text-amber-300 transition-colors">Attractions</h3>
+          <p class="text-[0.8rem] text-gray-500 leading-relaxed">Five unmissable destinations — turquoise lakes, ancient cities, wild gorges, and the roof of the world.</p>
+          <p class="text-[0.65rem] tracking-[0.2em] uppercase text-amber-400/60 mt-6 group-hover:text-amber-400 transition-colors">Learn more →</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GEOGRAPHY STRIP -->
+  <section class="py-24 border-t border-white/5 reveal">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_2fr] gap-16 items-start">
+        <div>
+          <p class="text-[0.6rem] tracking-[0.28em] uppercase text-amber-400 mb-3">Geography</p>
+          <h2 class="serif text-[clamp(1.6rem,2.5vw,2.2rem)] font-light italic text-gray-100 leading-snug">
+            94% mountains,<br>infinite sky.
+          </h2>
+          <div class="divider mt-6"></div>
+        </div>
+        <div class="space-y-5 text-[0.85rem] text-gray-400 leading-loose">
+          <p>Kyrgyzstan is a landlocked nation in the heart of Central Asia, bordered by Kazakhstan to the north, China to the east, Tajikistan to the south, and Uzbekistan to the west. Nearly the entire country sits within the Tian Shan and Pamir-Alay mountain ranges.</p>
+          <p>The highest point is Jengish Chokusu (also known as Peak Pobeda) at 7,439 metres. The country has over 40 distinct mountain peaks exceeding 4,000 metres, making it one of the most dramatically elevated countries on Earth.</p>
+          <p>Despite its size, Kyrgyzstan is one of the world's least crowded countries — with only about 29.5 residents per square kilometre, and a mere 36% of the population living in urban areas, vast stretches of wilderness remain untouched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="serif italic text-amber-400/60 text-sm">Kyrgyzstan</p>
+      <div class="flex gap-8">
+        <a href="culture.html"     class="text-[0.6rem] tracking-[0.2em] uppercase text-gray-600 hover:text-gray-400 transition-colors">Culture</a>
+        <a href="delicacies.html"  class="text-[0.6rem] tracking-[0.2em] uppercase text-gray-600 hover:text-gray-400 transition-colors">Delicacies</a>
+        <a href="attractions.html" class="text-[0.6rem] tracking-[0.2em] uppercase text-gray-600 hover:text-gray-400 transition-colors">Attractions</a>
+      </div>
+      <p class="text-[0.58rem] tracking-[0.18em] uppercase text-gray-700">x.x / Joshh</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let open = false;
+    hamburger.addEventListener('click', () => {
+      open = !open;
+      mobileMenu.style.display = open ? 'block' : 'none';
+      const s = hamburger.querySelectorAll('span');
+      if (open) { s[0].style.transform = 'translateY(6px) rotate(45deg)'; s[1].style.opacity = '0'; s[2].style.transform = 'translateY(-6px) rotate(-45deg)'; }
+      else { s[0].style.transform = s[2].style.transform = ''; s[1].style.opacity = ''; }
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { open = false; mobileMenu.style.display = 'none'; const s = hamburger.querySelectorAll('span'); s[0].style.transform = s[2].style.transform = ''; s[1].style.opacity = ''; }));
+    const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
